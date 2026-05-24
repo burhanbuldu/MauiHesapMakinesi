@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiHesapMakinesi.MainPage"
+             BackgroundColor="#F5F5F5">
+
+    <Grid Padding="10"
+          RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Geçmiş Butonu -->
+        <Button Text="📜"
+                Grid.Row="0"
+                HorizontalOptions="End"
+                WidthRequest="55"
+                HeightRequest="55"
+                CornerRadius="28"
+                FontSize="24"
+                BackgroundColor="#42A5F5"
+                TextColor="White"
+                Clicked="GecmisGoster_Clicked"/>
+
+        <!-- Geçmiş Panel -->
+        <Frame Grid.Row="1"
+               x:Name="GecmisPanel"
+               IsVisible="False"
+               BackgroundColor="White"
+               BorderColor="#E0E0E0"
+               CornerRadius="20"
+               Padding="10"
+               Margin="0,10,0,10">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="İşlem Geçmişi"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+
+                <ScrollView HeightRequest="180">
+
+                    <Label x:Name="lblTumGecmis"
+                           FontSize="16"
+                           TextColor="Gray"/>
+
+                </ScrollView>
+
+                <Button Text="Geçmişi Temizle"
+                        BackgroundColor="#FF6D00"
+                        TextColor="White"
+                        CornerRadius="20"
+                        Clicked="GecmisiTemizle_Clicked"/>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+        <!-- Ekran -->
+        <Frame Grid.Row="2"
+               BackgroundColor="White"
+               CornerRadius="25"
+               BorderColor="#E0E0E0"
+               Padding="20"
+               HeightRequest="130">
+
+            <VerticalStackLayout>
+
+                <Label x:Name="lblGecmis"
+                       FontSize="18"
+                       TextColor="Gray"
+                       HorizontalTextAlignment="End"/>
+
+                <Label x:Name="lblSonuc"
+                       Text="0"
+                       FontSize="50"
+                       TextColor="Black"
+                       HorizontalTextAlignment="End"/>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+        <!-- Tuşlar -->
+        <Grid Grid.Row="3"
+              Margin="0,15,0,0"
+              RowSpacing="10"
+              ColumnSpacing="10"
+              RowDefinitions="*,*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*">
+
+            <!-- 1 -->
+            <Button Text="MC" Grid.Row="0" Grid.Column="0"
+                    Clicked="TemizleHafiza_Clicked"
+                    BackgroundColor="#42A5F5"
+                    TextColor="White"
+                    CornerRadius="40"/>
+
+            <Button Text="M+" Grid.Row="0" Grid.Column="1"
+                    Clicked="HafizaEkle_Clicked"
+                    BackgroundColor="#42A5F5"
+                    TextColor="White"
+                    CornerRadius="40"/>
+
+            <Button Text="√" Grid.Row="0" Grid.Column="2"
+                    Clicked="Karekok_Clicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <Button Text="AC" Grid.Row="0" Grid.Column="3"
+                    Clicked="Temizle_Clicked"
+                    BackgroundColor="#FF6D00"
+                    TextColor="White"
+                    CornerRadius="40"/>
+
+            <!-- 2 -->
+            <Button Text="7" Grid.Row="1" Grid.Column="0"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="8" Grid.Row="1" Grid.Column="1"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="9" Grid.Row="1" Grid.Column="2"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="÷" Grid.Row="1" Grid.Column="3"
+                    Clicked="Operator_Clicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <!-- 3 -->
+            <Button Text="4" Grid.Row="2" Grid.Column="0"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="5" Grid.Row="2" Grid.Column="1"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="6" Grid.Row="2" Grid.Column="2"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="×" Grid.Row="2" Grid.Column="3"
+                    Clicked="Operator_Clicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <!-- 4 -->
+            <Button Text="1" Grid.Row="3" Grid.Column="0"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="2" Grid.Row="3" Grid.Column="1"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="3" Grid.Row="3" Grid.Column="2"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="-" Grid.Row="3" Grid.Column="3"
+                    Clicked="Operator_Clicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <!-- 5 -->
+            <Button Text="0" Grid.Row="4" Grid.Column="0"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="00" Grid.Row="4" Grid.Column="1"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="." Grid.Row="4" Grid.Column="2"
+                    Clicked="Sayi_Clicked"
+                    BackgroundColor="#F8BBD0"
+                    TextColor="#C2185B"
+                    CornerRadius="40"/>
+
+            <Button Text="+" Grid.Row="4" Grid.Column="3"
+                    Clicked="Operator_Clicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <!-- 6 -->
+            <Button Text="%" Grid.Row="5" Grid.Column="0"
+                    Clicked="Yuzde_Clicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <Button Text="⌫" Grid.Row="5" Grid.Column="1"
+                    Clicked="Sil_Clicked"
+                    BackgroundColor="#90CAF9"
+                    TextColor="Black"
+                    CornerRadius="40"/>
+
+            <Button Text="=" Grid.Row="5"
+                    Grid.Column="2"
+                    Grid.ColumnSpan="2"
+                    Clicked="Esittir_Clicked"
+                    BackgroundColor="#42A5F5"
+                    TextColor="White"
+                    FontSize="28"
+                    CornerRadius="40"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
